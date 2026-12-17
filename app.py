@@ -29,15 +29,62 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
 
+/* الخلفية العامة */
 .stApp {
     background: #0c0d20;
     color: white;
 }
 
-header[data-testid="stHeader"] {
-    background: #0c0d20;
+html, body {
+    font-family: 'Cairo', sans-serif;
 }
 
+/* الشريط العلوي */
+header[data-testid="stHeader"] {
+    background: #11112a !important;
+    border-bottom: 1px solid #49336f !important;
+    height: 60px !important;
+}
+
+[data-testid="stToolbar"] {
+    background: #11112a !important;
+    color: white !important;
+}
+
+[data-testid="stHeader"] button,
+[data-testid="stToolbar"] button {
+    color: white !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stHeader"] svg,
+[data-testid="stToolbar"] svg {
+    color: white !important;
+    fill: white !important;
+    stroke: white !important;
+    opacity: 1 !important;
+}
+
+/* زر القائمة */
+[data-testid="stSidebarCollapsedControl"] button,
+[data-testid="stSidebarCollapseButton"] {
+    background: linear-gradient(135deg,#6935d4,#a15cf5) !important;
+    border: 2px solid #c49aff !important;
+    border-radius: 10px !important;
+    opacity: 1 !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+}
+
+[data-testid="stSidebarCollapsedControl"] svg,
+[data-testid="stSidebarCollapseButton"] svg {
+    color: white !important;
+    fill: white !important;
+    stroke: white !important;
+    opacity: 1 !important;
+}
+
+/* مساحة المحتوى */
 .block-container {
     max-width: 850px !important;
     width: 100% !important;
@@ -50,6 +97,7 @@ header[data-testid="stHeader"] {
     font-family: 'Cairo', sans-serif !important;
 }
 
+/* الواجهة الرئيسية */
 .hero {
     background: linear-gradient(135deg,#25134e,#15152d,#3a1970);
     border: 1px solid #6844a8;
@@ -77,6 +125,7 @@ header[data-testid="stHeader"] {
     color: #c49aff;
 }
 
+/* البطاقات */
 .panel {
     background: #1b1b38;
     border: 1px solid #42356c;
@@ -113,6 +162,7 @@ header[data-testid="stHeader"] {
     margin: 0;
 }
 
+/* معاينة السيرة */
 .cv {
     background: white;
     color: #202039;
@@ -138,6 +188,7 @@ header[data-testid="stHeader"] {
     margin-top: 20px;
 }
 
+/* الأزرار */
 .stButton > button,
 .stDownloadButton > button,
 .stFormSubmitButton > button {
@@ -151,6 +202,7 @@ header[data-testid="stHeader"] {
     white-space: normal;
 }
 
+/* حقول الإدخال */
 .stTextInput input,
 .stTextArea textarea {
     background: #17172f !important;
@@ -172,7 +224,7 @@ section[data-testid="stSidebar"] {
 }
 
 section[data-testid="stSidebar"] * {
-    color: #ffffff;
+    color: white;
 }
 
 section[data-testid="stSidebar"] .stButton > button {
@@ -181,25 +233,7 @@ section[data-testid="stSidebar"] .stButton > button {
     border-radius: 14px;
 }
 
-/* أيقونة فتح وإغلاق القائمة */
-[data-testid="stSidebarCollapsedControl"] button,
-[data-testid="stSidebarCollapseButton"] {
-    background: linear-gradient(135deg,#6935d4,#a15cf5) !important;
-    border: 2px solid #c49aff !important;
-    border-radius: 10px !important;
-    opacity: 1 !important;
-    min-width: 42px !important;
-    min-height: 42px !important;
-}
-
-[data-testid="stSidebarCollapsedControl"] svg,
-[data-testid="stSidebarCollapseButton"] svg {
-    color: white !important;
-    fill: white !important;
-    stroke: white !important;
-    opacity: 1 !important;
-}
-
+/* الهاتف */
 @media (max-width: 640px) {
     .block-container {
         max-width: 100% !important;
