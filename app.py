@@ -166,8 +166,38 @@ div[data-testid="stForm"] {
     border-radius: 18px;
 }
 
+/* القائمة الجانبية */
 section[data-testid="stSidebar"] {
     background: #17172f;
+}
+
+section[data-testid="stSidebar"] * {
+    color: #ffffff;
+}
+
+section[data-testid="stSidebar"] .stButton > button {
+    background: linear-gradient(90deg,#6935d4,#a15cf5);
+    color: white !important;
+    border-radius: 14px;
+}
+
+/* أيقونة فتح وإغلاق القائمة */
+[data-testid="stSidebarCollapsedControl"] button,
+[data-testid="stSidebarCollapseButton"] {
+    background: linear-gradient(135deg,#6935d4,#a15cf5) !important;
+    border: 2px solid #c49aff !important;
+    border-radius: 10px !important;
+    opacity: 1 !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+}
+
+[data-testid="stSidebarCollapsedControl"] svg,
+[data-testid="stSidebarCollapseButton"] svg {
+    color: white !important;
+    fill: white !important;
+    stroke: white !important;
+    opacity: 1 !important;
 }
 
 @media (max-width: 640px) {
