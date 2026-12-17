@@ -15,20 +15,19 @@ if "page" not in st.session_state:
 if "cv" not in st.session_state:
     st.session_state.cv = None
 
-def go_to(page):
-    st.session_state.page = page
 
 def safe(value):
     return html.escape(str(value or "")).replace("\n", "<br>")
 
+
+def navigate(page):
+    st.session_state.page = page
+    st.rerun()
+
+
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
-
-html, body, [class*="css"], [data-testid="stApp"] {
-    font-family: 'Cairo', sans-serif !important;
-    direction: rtl;
-}
 
 .stApp {
     background: #0c0d20;
@@ -40,37 +39,42 @@ header[data-testid="stHeader"] {
 }
 
 .block-container {
-    max-width: 900px;
-    width: 100%;
-    padding: 1.5rem 1rem 4rem;
+    max-width: 850px !important;
+    width: 100% !important;
+    padding: 1.5rem 1rem 4rem !important;
 }
 
-h1, h2, h3, p, label, span {
+.stApp, .stApp p, .stApp h1, .stApp h2,
+.stApp h3, .stApp label, .stApp button,
+.stApp input, .stApp textarea {
     font-family: 'Cairo', sans-serif !important;
-}
-
-h1, h2, h3, p, label {
-    color: white;
 }
 
 .hero {
     background: linear-gradient(135deg,#25134e,#15152d,#3a1970);
     border: 1px solid #6844a8;
     border-radius: 22px;
-    padding: 30px 16px;
+    padding: 30px 18px;
     text-align: center;
-    margin-bottom: 24px;
-    overflow-wrap: anywhere;
+    margin-bottom: 25px;
+    width: 100%;
 }
 
 .hero h1 {
-    font-size: clamp(25px, 6vw, 40px);
+    font-size: 32px;
     font-weight: 800;
     line-height: 1.7;
+    color: white;
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: white;
 }
 
 .purple {
-    color: #c49aff !important;
+    color: #c49aff;
 }
 
 .panel {
@@ -78,23 +82,35 @@ h1, h2, h3, p, label {
     border: 1px solid #42356c;
     border-radius: 18px;
     padding: 18px;
-    margin: 14px 0;
+    margin: 15px 0;
+    width: 100%;
     overflow-wrap: anywhere;
 }
 
 .feature {
     background: #20203e;
     border: 1px solid #40336b;
-    border-radius: 17px;
-    padding: 16px 10px;
+    border-radius: 18px;
+    padding: 18px;
+    margin: 12px 0;
+    width: 100%;
     text-align: center;
-    margin-bottom: 12px;
-    min-height: 120px;
-    overflow-wrap: anywhere;
 }
 
-.feature h2 {
-    font-size: 27px;
+.feature .emoji {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.feature h3 {
+    font-size: 19px;
+    color: white;
+    margin: 5px 0;
+}
+
+.feature p {
+    color: #d8c9f5;
+    margin: 0;
 }
 
 .cv {
@@ -103,11 +119,12 @@ h1, h2, h3, p, label {
     border-radius: 12px;
     padding: 22px;
     direction: rtl;
+    text-align: right;
     overflow-wrap: anywhere;
     word-break: break-word;
 }
 
-.cv h1, .cv h2, .cv h3, .cv p {
+.cv h1, .cv h3, .cv p {
     color: #202039 !important;
 }
 
@@ -140,7 +157,6 @@ h1, h2, h3, p, label {
     color: white !important;
     border: 1px solid #59418b !important;
     border-radius: 12px;
-    direction: rtl;
 }
 
 div[data-testid="stForm"] {
@@ -152,18 +168,12 @@ div[data-testid="stForm"] {
 
 section[data-testid="stSidebar"] {
     background: #17172f;
-    min-width: 0 !important;
-    width: min(85vw, 300px) !important;
 }
 
-[data-testid="stHorizontalBlock"] {
-    gap: 12px;
-}
-
-@media screen and (max-width: 640px) {
+@media (max-width: 640px) {
     .block-container {
         max-width: 100% !important;
-        padding: 1rem 0.7rem 3rem !important;
+        padding: 1rem 0.75rem 3rem !important;
     }
 
     .hero {
@@ -173,51 +183,23 @@ section[data-testid="stSidebar"] {
 
     .hero h1 {
         font-size: 25px;
-        line-height: 1.7;
     }
 
     .hero p {
         font-size: 14px;
     }
 
-    .panel {
-        padding: 14px;
-        border-radius: 15px;
-    }
-
-    .feature {
-        padding: 13px 7px;
-        min-height: 110px;
-    }
-
-    .feature h2 {
-        font-size: 23px;
-    }
-
-    [data-testid="stHorizontalBlock"] {
-        flex-direction: column !important;
-        gap: 8px !important;
-    }
-
-    [data-testid="column"] {
-        width: 100% !important;
-        min-width: 100% !important;
-        flex: 1 1 100% !important;
+    .panel, .feature {
+        padding: 15px;
     }
 
     .cv {
         padding: 15px;
     }
-
-    .stButton > button,
-    .stDownloadButton > button,
-    .stFormSubmitButton > button {
-        min-height: 48px;
-        font-size: 14px;
-    }
 }
 </style>
 """, unsafe_allow_html=True)
+
 
 # القائمة الجانبية
 with st.sidebar:
@@ -226,71 +208,66 @@ with st.sidebar:
     st.divider()
 
     if st.button("🏠 الرئيسية", key="nav_home"):
-        go_to("الرئيسية")
-        st.rerun()
+        navigate("الرئيسية")
 
     if st.button("✍️ إنشاء سيرة ذاتية", key="nav_create"):
-        go_to("إنشاء")
-        st.rerun()
+        navigate("إنشاء")
 
     if st.button("🎨 قوالب التصميم", key="nav_templates"):
-        go_to("القوالب")
-        st.rerun()
+        navigate("القوالب")
 
     if st.button("💡 نصائح مهنية", key="nav_tips"):
-        go_to("النصائح")
-        st.rerun()
+        navigate("النصائح")
 
     if st.button("ℹ️ حول التطبيق", key="nav_about"):
-        go_to("حول")
-        st.rerun()
+        navigate("حول")
 
     st.divider()
     st.caption("💜 خطوة ذكية نحو مستقبل أفضل")
 
-# الصفحة الرئيسية
+
+# الرئيسية
 if st.session_state.page == "الرئيسية":
 
     st.markdown("""
     <div class="hero">
-        <h1>أنشئ سيرتك الذاتية<br>
-        <span class="purple">بذكاء وسهولة</span></h1>
+        <h1>
+            أنشئ سيرتك الذاتية<br>
+            <span class="purple">بذكاء وسهولة</span>
+        </h1>
         <p>أنشئ سيرة ذاتية احترافية تساعدك على بدء رحلتك المهنية.</p>
-        <h2>📄 ✨ 💼</h2>
+        <div style="font-size:38px;">💼 ✨ 📄</div>
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown("### ✨ مميزات التطبيق")
+    st.markdown("## ✨ مميزات التطبيق")
 
     features = [
-        ("🚀", "إنشاء سريع", "خطوات بسيطة"),
-        ("🎨", "تصاميم احترافية", "قوالب أنيقة"),
-        ("🤖", "مساعدة ذكية", "تحسين المحتوى"),
-        ("📄", "معاينة مباشرة", "شاهد سيرتك")
+        ("🚀", "إنشاء سريع", "خطوات بسيطة وسهلة"),
+        ("🎨", "تصاميم احترافية", "قوالب أنيقة ومنظمة"),
+        ("🤖", "مساعدة ذكية", "أدوات تساعدك على تحسين المحتوى"),
+        ("📄", "معاينة مباشرة", "شاهد شكل سيرتك الذاتية")
     ]
 
-    cols = st.columns(2)
-
-    for i, item in enumerate(features):
-        with cols[i % 2]:
-            st.markdown(f"""
-            <div class="feature">
-                <h2>{item[0]}</h2>
-                <b>{item[1]}</b>
-                <p>{item[2]}</p>
-            </div>
-            """, unsafe_allow_html=True)
+    for emoji, title, description in features:
+        st.markdown(f"""
+        <div class="feature">
+            <div class="emoji">{emoji}</div>
+            <h3>{title}</h3>
+            <p>{description}</p>
+        </div>
+        """, unsafe_allow_html=True)
 
     st.markdown("""
     <div class="panel">
-        <h2>✨ ابدأ بإنشاء سيرتك الذاتية</h2>
+        <h3>✨ ابدأ بإنشاء سيرتك الذاتية</h3>
         <p>أدخل معلوماتك الشخصية والمهنية واحصل على معاينة منظمة.</p>
     </div>
     """, unsafe_allow_html=True)
 
     if st.button("✨ ابدأ الآن", key="start_button"):
-        go_to("إنشاء")
-        st.rerun()
+        navigate("إنشاء")
+
 
 # إنشاء السيرة الذاتية
 elif st.session_state.page == "إنشاء":
@@ -354,9 +331,9 @@ elif st.session_state.page == "إنشاء":
         </div>
         """, unsafe_allow_html=True)
 
-        text_data = "\n".join([
-            f"{k}: {v}" for k, v in cv.items()
-        ])
+        text_data = "\n".join(
+            f"{key}: {value}" for key, value in cv.items()
+        )
 
         st.download_button(
             "📥 تنزيل السيرة الذاتية",
@@ -366,8 +343,8 @@ elif st.session_state.page == "إنشاء":
         )
 
     if st.button("⬅️ العودة للرئيسية"):
-        go_to("الرئيسية")
-        st.rerun()
+        navigate("الرئيسية")
+
 
 # القوالب
 elif st.session_state.page == "القوالب":
@@ -376,16 +353,20 @@ elif st.session_state.page == "القوالب":
 
     st.markdown("""
     <div class="panel">
-        <h3>قالب احترافي بسيط</h3>
+        <h3>📄 قالب احترافي بسيط</h3>
         <p>تصميم واضح ومنظم مناسب للسير الذاتية.</p>
     </div>
     <div class="panel">
-        <h3>قالب عصري</h3>
+        <h3>✨ قالب عصري</h3>
         <p>تنسيق حديث بألوان هادئة.</p>
     </div>
     """, unsafe_allow_html=True)
 
     st.info("يمكنك حالياً استخدام نموذج إنشاء السيرة الذاتية.")
+
+    if st.button("⬅️ العودة للرئيسية"):
+        navigate("الرئيسية")
+
 
 # النصائح
 elif st.session_state.page == "النصائح":
@@ -406,6 +387,10 @@ elif st.session_state.page == "النصائح":
             unsafe_allow_html=True
         )
 
+    if st.button("⬅️ العودة للرئيسية"):
+        navigate("الرئيسية")
+
+
 # حول التطبيق
 elif st.session_state.page == "حول":
 
@@ -414,9 +399,16 @@ elif st.session_state.page == "حول":
     st.markdown("""
     <div class="panel">
         <h2>Smart CV Maker</h2>
-        <p>تطبيق يساعد المستخدمين على إعداد سير ذاتية منظمة
-        من خلال واجهة بسيطة وسهلة الاستخدام.</p>
-        <p>يهدف المشروع إلى تسهيل إعداد السيرة الذاتية
-        وتحسين تجربة المستخدم.</p>
+        <p>
+        تطبيق يساعد المستخدمين على إعداد سير ذاتية منظمة
+        من خلال واجهة بسيطة وسهلة الاستخدام.
+        </p>
+        <p>
+        يهدف المشروع إلى تسهيل إعداد السيرة الذاتية
+        وتحسين تجربة المستخدم.
+        </p>
     </div>
     """, unsafe_allow_html=True)
+
+    if st.button("⬅️ العودة للرئيسية"):
+        navigate("الرئيسية")
