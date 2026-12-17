@@ -5,7 +5,7 @@ import html
 st.set_page_config(
     page_title="Smart CV Maker",
     page_icon="📄",
-    layout="wide",
+    layout="centered",
     initial_sidebar_state="collapsed"
 )
 
@@ -19,20 +19,20 @@ def go_to(page):
     st.session_state.page = page
 
 def safe(value):
-    return html.escape(str(value or ""))
+    return html.escape(str(value or "")).replace("\n", "<br>")
 
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
 
-* {
+html, body, [class*="css"], [data-testid="stApp"] {
     font-family: 'Cairo', sans-serif !important;
-    box-sizing: border-box;
+    direction: rtl;
 }
 
 .stApp {
     background: #0c0d20;
-    color: #fff;
+    color: white;
 }
 
 header[data-testid="stHeader"] {
@@ -40,141 +40,180 @@ header[data-testid="stHeader"] {
 }
 
 .block-container {
-    max-width: 1150px;
-    padding: 1.5rem 1.2rem 4rem;
+    max-width: 900px;
+    width: 100%;
+    padding: 1.5rem 1rem 4rem;
 }
 
 h1, h2, h3, p, label, span {
+    font-family: 'Cairo', sans-serif !important;
+}
+
+h1, h2, h3, p, label {
     color: white;
 }
 
 .hero {
     background: linear-gradient(135deg,#25134e,#15152d,#3a1970);
     border: 1px solid #6844a8;
-    border-radius: 25px;
-    padding: 35px 20px;
+    border-radius: 22px;
+    padding: 30px 16px;
     text-align: center;
-    margin-bottom: 25px;
+    margin-bottom: 24px;
+    overflow-wrap: anywhere;
 }
 
 .hero h1 {
-    font-size: clamp(27px,5vw,43px);
+    font-size: clamp(25px, 6vw, 40px);
     font-weight: 800;
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
 .purple {
-    color: #b78aff !important;
+    color: #c49aff !important;
 }
 
 .panel {
     background: #1b1b38;
     border: 1px solid #42356c;
-    border-radius: 20px;
-    padding: 22px;
-    margin: 15px 0;
+    border-radius: 18px;
+    padding: 18px;
+    margin: 14px 0;
+    overflow-wrap: anywhere;
 }
 
 .feature {
     background: #20203e;
     border: 1px solid #40336b;
-    border-radius: 18px;
-    padding: 18px 10px;
+    border-radius: 17px;
+    padding: 16px 10px;
     text-align: center;
     margin-bottom: 12px;
-    min-height: 125px;
+    min-height: 120px;
+    overflow-wrap: anywhere;
 }
 
 .feature h2 {
-    font-size: 30px;
+    font-size: 27px;
 }
 
 .cv {
     background: white;
     color: #202039;
     border-radius: 12px;
-    padding: 25px;
+    padding: 22px;
     direction: rtl;
     overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .cv h1, .cv h2, .cv h3, .cv p {
     color: #202039 !important;
 }
 
-.cv h1 {
+.cv h1, .cv h3 {
     color: #6037b4 !important;
 }
 
 .cv h3 {
-    color: #6037b4 !important;
     border-bottom: 1px solid #ddd;
-    padding-bottom: 5px;
+    padding-bottom: 6px;
     margin-top: 20px;
 }
 
 .stButton > button,
-.stDownloadButton > button {
+.stDownloadButton > button,
+.stFormSubmitButton > button {
     background: linear-gradient(90deg,#6935d4,#a15cf5);
-    color: white;
+    color: white !important;
     border: none;
-    border-radius: 30px;
+    border-radius: 14px;
     min-height: 48px;
     font-weight: bold;
     width: 100%;
+    white-space: normal;
 }
 
 .stTextInput input,
 .stTextArea textarea {
-    background: #17172f;
-    color: white;
-    border: 1px solid #59418b;
+    background: #17172f !important;
+    color: white !important;
+    border: 1px solid #59418b !important;
     border-radius: 12px;
+    direction: rtl;
 }
 
 div[data-testid="stForm"] {
     background: #1b1b38;
     border: 1px solid #40336b;
-    padding: 18px;
+    padding: 16px;
     border-radius: 18px;
 }
 
 section[data-testid="stSidebar"] {
     background: #17172f;
-    min-width: 260px;
+    min-width: 0 !important;
+    width: min(85vw, 300px) !important;
 }
 
-@media (max-width: 640px) {
+[data-testid="stHorizontalBlock"] {
+    gap: 12px;
+}
+
+@media screen and (max-width: 640px) {
     .block-container {
-        padding: 1rem 0.8rem 3rem;
+        max-width: 100% !important;
+        padding: 1rem 0.7rem 3rem !important;
     }
 
     .hero {
-        padding: 25px 14px;
-        border-radius: 18px;
+        padding: 22px 12px;
+        border-radius: 17px;
     }
 
     .hero h1 {
-        font-size: 27px;
+        font-size: 25px;
+        line-height: 1.7;
+    }
+
+    .hero p {
+        font-size: 14px;
     }
 
     .panel {
-        padding: 15px;
+        padding: 14px;
+        border-radius: 15px;
     }
 
-    .cv {
-        padding: 16px;
+    .feature {
+        padding: 13px 7px;
+        min-height: 110px;
+    }
+
+    .feature h2 {
+        font-size: 23px;
     }
 
     [data-testid="stHorizontalBlock"] {
-        flex-wrap: wrap !important;
-        gap: 10px !important;
+        flex-direction: column !important;
+        gap: 8px !important;
     }
 
     [data-testid="column"] {
-        min-width: 100% !important;
         width: 100% !important;
+        min-width: 100% !important;
         flex: 1 1 100% !important;
+    }
+
+    .cv {
+        padding: 15px;
+    }
+
+    .stButton > button,
+    .stDownloadButton > button,
+    .stFormSubmitButton > button {
+        min-height: 48px;
+        font-size: 14px;
     }
 }
 </style>
@@ -188,23 +227,28 @@ with st.sidebar:
 
     if st.button("🏠 الرئيسية", key="nav_home"):
         go_to("الرئيسية")
+        st.rerun()
 
     if st.button("✍️ إنشاء سيرة ذاتية", key="nav_create"):
         go_to("إنشاء")
+        st.rerun()
 
     if st.button("🎨 قوالب التصميم", key="nav_templates"):
         go_to("القوالب")
+        st.rerun()
 
     if st.button("💡 نصائح مهنية", key="nav_tips"):
         go_to("النصائح")
+        st.rerun()
 
     if st.button("ℹ️ حول التطبيق", key="nav_about"):
         go_to("حول")
+        st.rerun()
 
     st.divider()
     st.caption("💜 خطوة ذكية نحو مستقبل أفضل")
 
-# الرئيسية
+# الصفحة الرئيسية
 if st.session_state.page == "الرئيسية":
 
     st.markdown("""
@@ -248,7 +292,7 @@ if st.session_state.page == "الرئيسية":
         go_to("إنشاء")
         st.rerun()
 
-# إنشاء السيرة
+# إنشاء السيرة الذاتية
 elif st.session_state.page == "إنشاء":
 
     st.title("✍️ إنشاء سيرتك الذاتية")
@@ -327,12 +371,25 @@ elif st.session_state.page == "إنشاء":
 
 # القوالب
 elif st.session_state.page == "القوالب":
+
     st.title("🎨 قوالب التصميم")
-    st.markdown('<div class="panel">سيتم توفير قوالب احترافية متعددة للسيرة الذاتية.</div>', unsafe_allow_html=True)
+
+    st.markdown("""
+    <div class="panel">
+        <h3>قالب احترافي بسيط</h3>
+        <p>تصميم واضح ومنظم مناسب للسير الذاتية.</p>
+    </div>
+    <div class="panel">
+        <h3>قالب عصري</h3>
+        <p>تنسيق حديث بألوان هادئة.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
     st.info("يمكنك حالياً استخدام نموذج إنشاء السيرة الذاتية.")
 
 # النصائح
 elif st.session_state.page == "النصائح":
+
     st.title("💡 نصائح مهنية")
 
     tips = [
@@ -344,17 +401,22 @@ elif st.session_state.page == "النصائح":
     ]
 
     for tip in tips:
-        st.markdown(f'<div class="panel">💜 {tip}</div>', unsafe_allow_html=True)
+        st.markdown(
+            f'<div class="panel">💜 {tip}</div>',
+            unsafe_allow_html=True
+        )
 
 # حول التطبيق
 elif st.session_state.page == "حول":
+
     st.title("ℹ️ حول التطبيق")
+
     st.markdown("""
     <div class="panel">
         <h2>Smart CV Maker</h2>
         <p>تطبيق يساعد المستخدمين على إعداد سير ذاتية منظمة
         من خلال واجهة بسيطة وسهلة الاستخدام.</p>
-        <p>يهدف المشروع إلى توظيف التقنيات الحديثة
-        لتسهيل إعداد السيرة الذاتية وتحسين تجربة المستخدم.</p>
+        <p>يهدف المشروع إلى تسهيل إعداد السيرة الذاتية
+        وتحسين تجربة المستخدم.</p>
     </div>
     """, unsafe_allow_html=True)
