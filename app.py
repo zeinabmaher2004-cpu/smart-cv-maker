@@ -30,50 +30,50 @@ html, body, [data-testid="stAppViewContainer"] {
 
 [data-testid="stHeader"] {
     background: #11132b !important;
-    border-bottom: 1px solid #354b68 !important;
-    height: 65px !important;
+    border-bottom: 1px solid #00d8c2 !important;
+    height: 68px !important;
 }
 
 [data-testid="stToolbar"] {
     background: #11132b !important;
 }
 
-[data-testid="stHeader"] button {
-    background: #00bfa6 !important;
-    border: 2px solid #a6fff2 !important;
-    border-radius: 12px !important;
-    min-width: 52px !important;
-    min-height: 48px !important;
-    opacity: 1 !important;
-    box-shadow: 0 0 15px rgba(0,229,208,.65) !important;
-}
-
-[data-testid="stHeader"] button svg {
-    color: white !important;
-    fill: white !important;
-    stroke: white !important;
-    width: 28px !important;
-    height: 28px !important;
-}
-
+/* زر القائمة التركواز */
+[data-testid="stHeader"] button,
 [data-testid="stSidebarCollapsedControl"] button,
 [data-testid="stSidebarCollapseButton"] {
-    background: #00bfa6 !important;
+    background: linear-gradient(135deg, #00a995, #00e5cc) !important;
     border: 2px solid #a6fff2 !important;
     border-radius: 12px !important;
-    min-width: 52px !important;
-    min-height: 48px !important;
+    min-width: 56px !important;
+    min-height: 52px !important;
     opacity: 1 !important;
-    box-shadow: 0 0 15px rgba(0,229,208,.65) !important;
+    box-shadow: 0 0 16px rgba(0,229,204,.7) !important;
+    position: relative !important;
 }
 
+/* إخفاء الأيقونة القديمة */
+[data-testid="stHeader"] button svg,
 [data-testid="stSidebarCollapsedControl"] svg,
 [data-testid="stSidebarCollapseButton"] svg {
-    color: white !important;
-    fill: white !important;
-    stroke: white !important;
-    width: 28px !important;
-    height: 28px !important;
+    display: none !important;
+}
+
+/* إظهار ثلاث شحطات */
+[data-testid="stHeader"] button::after,
+[data-testid="stSidebarCollapsedControl"] button::after,
+[data-testid="stSidebarCollapseButton"]::after {
+    content: "☰" !important;
+    color: #ffffff !important;
+    font-size: 29px !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+    position: absolute !important;
+    inset: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    pointer-events: none !important;
 }
 
 .block-container {
@@ -215,8 +215,8 @@ h1, h2, h3, p, label {
     }
 
     [data-testid="stHeader"] button {
-        min-width: 50px !important;
-        min-height: 48px !important;
+        min-width: 56px !important;
+        min-height: 52px !important;
     }
 }
 </style>
