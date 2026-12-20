@@ -225,6 +225,16 @@ div[data-testid="stForm"] [data-testid="stWidgetLabel"] {
         padding: 15px;
     }
 }
+/* لون سهم القائمة البنفسجي */
+[data-testid="stSidebarCollapsedControl"] svg,
+[data-testid="stSidebarCollapsedControl"] svg path,
+[data-testid="stSidebarCollapseButton"] svg,
+[data-testid="stSidebarCollapseButton"] svg path {
+    color: #c49aff !important;
+    stroke: #c49aff !important;
+    fill: #c49aff !important;
+    opacity: 1 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
